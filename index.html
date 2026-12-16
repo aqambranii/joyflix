@@ -342,6 +342,25 @@ select:disabled{opacity:.4}
 .watch-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .watch-loading{flex:0 0 auto;margin:8px auto;max-width:1500px;width:100%}
 @media(max-width:600px){.watch-page{padding:8px}.watch-topbar{margin-bottom:8px}.watch-screen{border-radius:6px}}
+/* ===== New watch page: title on top, player centered, Servers button below ===== */
+.wp{max-width:1100px;margin:0 auto;min-height:100vh;padding:100px 40px 60px;background:var(--bg);color:#fff}
+.wp-logo{position:fixed;top:22px;left:40px;z-index:50;font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.06em;line-height:1;color:#e50914;text-shadow:0 2px 12px rgba(0,0,0,.5)}.wp-logo span{color:#fff}
+.wp-back{display:inline-block;color:#fffb;font-size:15px;margin:0 0 14px}.wp-back:hover{color:#fff}
+.wp-title{font:700 34px/1.15 'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0 0 18px}
+.wp-note{color:#bbb;margin:0 0 12px}
+.wp-player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.wp-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wp-empty{display:grid;place-items:center;color:#bbb}
+.wp-sv{position:relative;margin:16px 0 0;display:flex;justify-content:center;align-items:flex-start}
+.wp-svb{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1px solid #fff3;background:#0007;color:#fff;font:600 16px/1 'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.3px;cursor:pointer;transition:.2s}.wp-svb:hover,.wp-svb[aria-expanded=true]{background:#fff;color:#111}
+.wp-cv{transition:transform .2s}.wp-svb[aria-expanded=true] .wp-cv{transform:rotate(180deg)}
+.wp-svl{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:5;min-width:200px;background:#16100cf5;border:1px solid #fff2;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(8px)}
+.wp-svl button{background:transparent;border:0;color:#fff;text-align:center;padding:11px 14px;border-radius:8px;font-size:15px;cursor:pointer}.wp-svl button:hover{background:#ffffff1c}.wp-svl button.on{background:#e50914;font-weight:600}
+.wp-ep{margin-top:22px}
+.wp-epnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.wp-epnav span{color:#fff9}.wp-epnav .btn:disabled{opacity:.4;cursor:default}
+.wp-sel{display:flex;gap:12px;flex-wrap:wrap}.wp-sel label{display:flex;align-items:center;gap:8px;color:#bbb;font-size:13px}.wp-sel select{background:#17191d;border:1px solid #444;border-radius:8px;padding:8px 12px;color:#fff;min-width:120px;max-width:100%}
+@media(max-width:700px){.wp{padding:68px 14px 40px}.wp-logo{top:16px;left:14px;font-size:26px}.wp-title{font-size:26px;margin-bottom:14px}.wp-player{border-radius:6px}}
+
 
 </style>
 </head>
@@ -8966,23 +8985,50 @@ select:disabled{opacity:.4}
       `https://vidbolt.st/tv/${id}/${selectedSeason}/${selectedEpisode}`;
     const seasons = ((data.data && data.data.seasons) || []).filter(x => x.season_number > 0);
     const episodes = (seasonData.data && seasonData.data.episodes) || [];
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("main", { className: "watch-page", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: "watch-topbar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: `#/title/${type}/${id}`, className: "watch-back", children: "←" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: title }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: type === "movie" ? "Movie" : type === "anime" ? `Anime · Season ${selectedSeason} · Episode ${selectedEpisode}` : `Season ${selectedSeason} · Episode ${selectedEpisode}` })
+    /* Servers: yahan aur sources add kar sakte hain, jaise [src, src2] */
+    const srcs = [src].filter(Boolean);
+    const [srvIdx, setSrvIdx] = (0, import_react5.useState)(() => { try { return Number(localStorage.getItem("jf_srv")) || 0; } catch (e) { return 0; } });
+    const [srvOpen, setSrvOpen] = (0, import_react5.useState)(false);
+    (0, import_react5.useEffect)(() => {
+      if (!srvOpen) return;
+      const close = ev => { if (!ev.target.closest || !ev.target.closest(".wp-sv")) setSrvOpen(false); };
+      document.addEventListener("click", close);
+      return () => document.removeEventListener("click", close);
+    }, [srvOpen]);
+    const cur = srvIdx >= 0 && srvIdx < srcs.length ? srvIdx : 0;
+    const curSrc = srcs[cur] || "";
+    const J = (...a) => (0, import_jsx_runtime5.jsx)(...a);
+    const JS = (...a) => (0, import_jsx_runtime5.jsxs)(...a);
+    const svIcon = J("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: JS(import_jsx_runtime5.Fragment, { children: [J("rect", { x: 3, y: 3, width: 18, height: 7, rx: 2 }), J("rect", { x: 3, y: 14, width: 18, height: 7, rx: 2 }), J("path", { d: "M7 6.5h.01M7 17.5h.01" })] }) });
+    const caret = J("svg", { className: "wp-cv", viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: J("path", { d: "M6 9l6 6 6-6" }) });
+    const epIdx = episodes.findIndex(x => x.episode_number === selectedEpisode);
+    const hasPrev = mediaType === "tv" && epIdx > 0;
+    const hasNext = mediaType === "tv" && epIdx >= 0 && epIdx < episodes.length - 1;
+    return JS("main", { className: "wp", children: [
+      JS("a", { className: "wp-logo", href: "#/", children: ["Joy", J("span", { children: "Flix" })] }),
+      J("a", { className: "wp-back", href: `#/title/${type}/${id}`, children: "\u2190 Back to details" }),
+      J("h1", { className: "wp-title", children: title }),
+      data.status === "loading" && J("div", { className: "wp-note", children: "Loading player\u2026" }),
+      type === "anime" && animeLookup === "loading" && J("div", { className: "wp-note", children: "Finding anime player\u2026" }),
+      type === "anime" && animeLookup === "missing" && J("div", { className: "wp-note", children: "Could not match this anime on AniList." }),
+      curSrc && !gate && J("div", { className: "wp-player", children: J("iframe", { key: curSrc, src: curSrc, title: `Watch ${title}`, allow: "autoplay; fullscreen; picture-in-picture", allowFullScreen: true, referrerPolicy: "origin" }) }),
+      !curSrc && !gate && data.status !== "loading" && animeLookup !== "loading" && J("div", { className: "wp-player wp-empty", children: "Player unavailable" }),
+      srcs.length > 0 && JS("div", { className: "wp-sv", children: [
+        JS("button", { className: "wp-svb", "aria-label": "Servers", "aria-expanded": srvOpen ? "true" : "false", title: "Select server", onClick: () => setSrvOpen(o => !o), children: [svIcon, J("span", { children: "Servers" }), caret] }),
+        srvOpen && J("div", { className: "wp-svl", children: srcs.map((_, n) => J("button", { className: n === cur ? "on" : "", onClick: () => { setSrvIdx(n); try { localStorage.setItem("jf_srv", String(n)); } catch (e) {} setSrvOpen(false); }, children: `Server ${n + 1}` }, n)) })
+      ] }),
+      mediaType === "tv" && JS("div", { className: "wp-ep", children: [
+        JS("div", { className: "wp-epnav", children: [
+          J("button", { className: "btn", disabled: !hasPrev, onClick: () => setSelectedEpisode(episodes[epIdx - 1].episode_number), children: "\u2039 Previous" }),
+          J("button", { className: "btn", disabled: !hasNext, onClick: () => setSelectedEpisode(episodes[epIdx + 1].episode_number), children: "Next \u203A" }),
+          J("span", { children: `Season ${selectedSeason}, episode ${selectedEpisode}` })
+        ] }),
+        JS("div", { className: "wp-sel", children: [
+          JS("label", { children: ["Season ", J("select", { value: selectedSeason, onChange: e => { setSelectedSeason(Number(e.target.value)); setSelectedEpisode(1); }, children: seasons.map(x => J("option", { value: x.season_number, children: x.name || `Season ${x.season_number}` }, x.season_number)) })] }),
+          JS("label", { children: ["Episode ", J("select", { value: selectedEpisode, onChange: e => setSelectedEpisode(Number(e.target.value)), children: episodes.length ? episodes.map(x => J("option", { value: x.episode_number, children: `Episode ${x.episode_number}${x.name ? ` \u00B7 ${x.name}` : ""}` }, x.episode_number)) : J("option", { value: selectedEpisode, children: seasonData.status === "loading" ? "Loading episodes\u2026" : `Episode ${selectedEpisode}` }) })] })
         ] })
       ] }),
-      data.status === "loading" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "watch-loading", children: "Loading player…" }),
-      mediaType === "tv" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "watch-controls", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { children: ["Season ", /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("select", { value: selectedSeason, onChange: e => { setSelectedSeason(Number(e.target.value)); setSelectedEpisode(1); }, children: seasons.map(x => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: x.season_number, children: x.name || `Season ${x.season_number}` }, x.season_number)) })] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { children: ["Episode ", /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("select", { value: selectedEpisode, onChange: e => setSelectedEpisode(Number(e.target.value)), children: episodes.length ? episodes.map(x => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: x.episode_number, children: `Episode ${x.episode_number}${x.name ? ` · ${x.name}` : ""}` }, x.episode_number)) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: selectedEpisode, children: seasonData.status === "loading" ? "Loading episodes…" : `Episode ${selectedEpisode}` }) })] })
-      ] }),
-      type === "anime" && animeLookup === "loading" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "watch-loading", children: "Finding anime player…" }),
-      type === "anime" && animeLookup === "missing" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "watch-loading", children: "Could not match this anime on AniList." }),
-      src && !gate && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "watch-screen", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("iframe", { key: src, src, title: `Watch ${title}`, allow: "autoplay; fullscreen; picture-in-picture", allowFullScreen: true, referrerPolicy: "origin" }) }),
-      gate && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(JoinPopup, { onDone: () => setGate(false) })
+      gate && J(JoinPopup, { onDone: () => setGate(false) })
     ] });
   }
   function Missing() {
