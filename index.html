@@ -9,7 +9,7 @@
   gtag('js', new Date());
 </script>
   <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0b0d" />
     <title>JoyFlix – Discover movies & TV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -362,6 +362,27 @@ select:disabled{opacity:.4}
 @media(max-width:700px){.wp{padding:68px 14px 40px}.wp-logo{top:16px;left:14px;font-size:26px}.wp-title{font-size:26px;margin-bottom:14px}.wp-player{border-radius:6px}}
 
 
+
+/* ===== MOBILE: bottom floating nav, auto-hide on scroll ===== */
+#jf-up{display:none}
+@media(max-width:760px){
+.nav-wrap{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));padding:0 12px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.nav{width:100%;padding:6px;gap:0;background:rgba(26,18,38,.8);border-color:rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.nav-links{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:1 0 auto;text-align:center;padding:10px 12px;font-size:13px}
+.nav-div{margin:0 4px 0 6px}
+.nav-icons{flex:none}
+.menu{top:auto;bottom:46px}
+.brand{display:block;top:calc(14px + env(safe-area-inset-top));left:16px;transition:transform .3s,opacity .25s}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+.footer{margin-bottom:90px}
+body.ui-hide .nav-wrap{transform:translateY(150%);opacity:0}
+body.ui-hide .nav{pointer-events:none}
+body.ui-hide .brand{transform:translateY(-140%);opacity:0}
+#jf-up{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:49;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#6d28d9);color:#fff;font-size:20px;box-shadow:0 6px 20px rgba(109,40,217,.5);opacity:0;pointer-events:none;transition:opacity .25s,bottom .35s cubic-bezier(.2,.8,.2,1)}
+#jf-up.show{opacity:1;pointer-events:auto}
+body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
   <body>
@@ -9158,6 +9179,17 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
   });
 }
+</script>
+<script>
+/* mobile: neeche scroll = nav/logo ghayab, upar scroll = wapas */
+(function(){var mq=matchMedia('(max-width:760px)'),B=document.body,ly=scrollY,up=document.createElement('button');
+up.id='jf-up';up.setAttribute('aria-label','Top');up.textContent='\u2191';up.onclick=function(){scrollTo({top:0,behavior:'smooth'})};B.appendChild(up);
+addEventListener('scroll',function(){var y=scrollY,d=y-ly;up.classList.toggle('show',y>400);
+ if(!mq.matches){B.classList.remove('ui-hide');return}
+ if(y<=30){B.classList.remove('ui-hide');ly=y;return}
+ if(Math.abs(d)<6)return;ly=y;
+ if(d>0){if(!document.querySelector('.menu'))B.classList.add('ui-hide')}else B.classList.remove('ui-hide')},{passive:true});
+})();
 </script>
 </body>
 </html>
