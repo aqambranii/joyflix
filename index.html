@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script data-cfasync="false" async type="text/javascript" src="//sw.wrackichs.com/rSeviaSo4W29/166291"></script>
+<script data-cfasync="false" async type="text/javascript" src="//mp.hastilezeros.com/rqXs0awEFBr/eEOLV"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND2G6K8R"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -351,11 +351,13 @@ select:disabled{opacity:.4}
 .wp-player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 .wp-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .wp-empty{display:grid;place-items:center;color:#bbb}
-.wp-sv{position:relative;margin:16px 0 0;display:flex;justify-content:center;align-items:flex-start}
+.wp-sv{position:relative;margin:16px 0 0;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .wp-svb{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1px solid #fff3;background:#0007;color:#fff;font:600 16px/1 'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.3px;cursor:pointer;transition:.2s}.wp-svb:hover,.wp-svb[aria-expanded=true]{background:#fff;color:#111}
 .wp-cv{transition:transform .2s}.wp-svb[aria-expanded=true] .wp-cv{transform:rotate(180deg)}
 .wp-svl{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:5;min-width:200px;background:#16100cf5;border:1px solid #fff2;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(8px)}
 .wp-svl button{background:transparent;border:0;color:#fff;text-align:center;padding:11px 14px;border-radius:8px;font-size:15px;cursor:pointer}.wp-svl button:hover{background:#ffffff1c}.wp-svl button.on{background:#e50914;font-weight:600}
+.wp-svhint{margin:10px 12px 0;color:#aaa;font:400 12px/1.5 'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;letter-spacing:.1px}
+.wp-svhint strong{color:#fff;font-weight:600}
 .wp-ep{margin-top:22px}
 .wp-epnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.wp-epnav span{color:#fff9}.wp-epnav .btn:disabled{opacity:.4;cursor:default}
 .wp-sel{display:flex;gap:12px;flex-wrap:wrap}.wp-sel label{display:flex;align-items:center;gap:8px;color:#bbb;font-size:13px}.wp-sel select{background:#17191d;border:1px solid #444;border-radius:8px;padding:8px 12px;color:#fff;min-width:120px;max-width:100%}
@@ -9002,14 +9004,30 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       return () => { active = false; };
     }, [type, id, data.data && data.data.id]);
     const title = data.data && (data.data.title || data.data.name) || "JoyFlix Player";
-    const src = type === "anime" ? (anilistId ? `https://vidbolt.st/anime/${anilistId}/${selectedEpisode}` : "") :
+    const vidboltSrc = type === "anime" ? (anilistId ? `https://vidbolt.st/anime/${anilistId}/${selectedEpisode}` : "") :
       mediaType === "movie" ? `https://vidbolt.st/movie/${id}` :
       `https://vidbolt.st/tv/${id}/${selectedSeason}/${selectedEpisode}`;
+    const cinezoSrc = type === "anime" ? (anilistId ? `https://player.cinezo.live/embed/anime/${anilistId}/${selectedEpisode}?dub=true` : "") :
+      mediaType === "movie" ? `https://player.cinezo.live/embed/movie/${id}` :
+      `https://player.cinezo.live/embed/tv/${id}/${selectedSeason}/${selectedEpisode}`;
+    const vidriftSrc = type === "anime" ? (anilistId ? `https://embed.vidrift.net/embed/anilist/${anilistId}/${selectedEpisode}` : "") :
+      mediaType === "movie" ? `https://embed.vidrift.net/embed/movie/${id}` :
+      `https://embed.vidrift.net/embed/tv/${id}/${selectedSeason}/${selectedEpisode}`;
+    const vidstuckSrc = mediaType === "movie" ? `https://www.vidstuck.cc/embed/movie/${id}` :
+      type !== "anime" ? `https://www.vidstuck.cc/embed/tv/${id}/${selectedSeason}/${selectedEpisode}` : "";
+    const vidfastSrc = mediaType === "movie" ? `https://player.vidfast.vc/movie/${id}` :
+      type !== "anime" ? `https://player.vidfast.vc/tv/${id}/${selectedSeason}/${selectedEpisode}` : "";
     const seasons = ((data.data && data.data.seasons) || []).filter(x => x.season_number > 0);
     const episodes = (seasonData.data && seasonData.data.episodes) || [];
-    /* Servers: yahan aur sources add kar sakte hain, jaise [src, src2] */
-    const srcs = [src].filter(Boolean);
-    const [srvIdx, setSrvIdx] = (0, import_react5.useState)(() => { try { return Number(localStorage.getItem("jf_srv")) || 0; } catch (e) { return 0; } });
+    const srcs = [
+      { name: "Vidbolt", src: vidboltSrc },
+      { name: "Cinezo", src: cinezoSrc },
+      { name: "Vidrift", src: vidriftSrc },
+      { name: "Vidstuck", src: vidstuckSrc },
+      { name: "Vidfast", src: vidfastSrc }
+    ].filter(server => Boolean(server.src));
+    const defaultSrvIdx = Math.max(0, srcs.findIndex(server => server.name === "Cinezo"));
+    const [srvIdx, setSrvIdx] = (0, import_react5.useState)(() => { try { const savedName = localStorage.getItem("jf_srv_name"); const savedIdx = srcs.findIndex(server => server.name === savedName); return savedIdx >= 0 ? savedIdx : defaultSrvIdx; } catch (e) { return defaultSrvIdx; } });
     const [srvOpen, setSrvOpen] = (0, import_react5.useState)(false);
     (0, import_react5.useEffect)(() => {
       if (!srvOpen) return;
@@ -9017,8 +9035,8 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       document.addEventListener("click", close);
       return () => document.removeEventListener("click", close);
     }, [srvOpen]);
-    const cur = srvIdx >= 0 && srvIdx < srcs.length ? srvIdx : 0;
-    const curSrc = srcs[cur] || "";
+    const cur = srvIdx >= 0 && srvIdx < srcs.length ? srvIdx : defaultSrvIdx;
+    const curSrc = srcs[cur] ? srcs[cur].src : "";
     const J = (...a) => (0, import_jsx_runtime5.jsx)(...a);
     const JS = (...a) => (0, import_jsx_runtime5.jsxs)(...a);
     const svIcon = J("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: JS(import_jsx_runtime5.Fragment, { children: [J("rect", { x: 3, y: 3, width: 18, height: 7, rx: 2 }), J("rect", { x: 3, y: 14, width: 18, height: 7, rx: 2 }), J("path", { d: "M7 6.5h.01M7 17.5h.01" })] }) });
@@ -9037,7 +9055,8 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       !curSrc && !gate && data.status !== "loading" && animeLookup !== "loading" && J("div", { className: "wp-player wp-empty", children: "Player unavailable" }),
       srcs.length > 0 && JS("div", { className: "wp-sv", children: [
         JS("button", { className: "wp-svb", "aria-label": "Servers", "aria-expanded": srvOpen ? "true" : "false", title: "Select server", onClick: () => setSrvOpen(o => !o), children: [svIcon, J("span", { children: "Servers" }), caret] }),
-        srvOpen && J("div", { className: "wp-svl", children: srcs.map((_, n) => J("button", { className: n === cur ? "on" : "", onClick: () => { setSrvIdx(n); try { localStorage.setItem("jf_srv", String(n)); } catch (e) {} setSrvOpen(false); }, children: `Server ${n + 1}` }, n)) })
+        J("p", { className: "wp-svhint", children: ["Having issues? ", J("strong", { children: "Switch server" }), " — your pick becomes your default"] }),
+        srvOpen && J("div", { className: "wp-svl", children: srcs.map((server, n) => J("button", { className: n === cur ? "on" : "", onClick: () => { setSrvIdx(n); try { localStorage.setItem("jf_srv_name", srcs[n].name); } catch (e) {} setSrvOpen(false); }, children: server.name }, n)) })
       ] }),
       mediaType === "tv" && JS("div", { className: "wp-ep", children: [
         JS("div", { className: "wp-epnav", children: [
