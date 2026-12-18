@@ -2,12 +2,11 @@
 <html lang="en">
   <head>
 <script data-cfasync="false" async type="text/javascript" src="//mp.hastilezeros.com/rqXs0awEFBr/eEOLV"></script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-59Z4RSF7"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND2G6K8R"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-</script>
 </script>
   <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -387,6 +386,38 @@ body.ui-hide .brand{transform:translateY(-140%);opacity:0}
 #jf-up.show{opacity:1;pointer-events:auto}
 body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
 }
+
+/* ===== settings page + footer (cinezo style) ===== */
+.st-page{max-width:820px;margin:0 auto}
+.st-card{background:rgba(22,22,26,.78);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-bottom:20px;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:16px}
+.st-head{display:flex;align-items:center;gap:14px}
+.st-head h2{font-size:19px;font-weight:800;line-height:1.2}.st-head p,.st-row p{color:var(--muted);font-size:13px;margin-top:2px}
+.st-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(109,92,255,.16);border:1px solid rgba(143,130,255,.28);color:#d8d3ff;flex:none}
+.st-field{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}.st-field small{color:var(--muted);font-weight:500}
+.st-field input,.st-field select{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none}.st-field select option{background:#1b1b21}
+.st-field input:focus,.st-field select:focus{border-color:var(--accent2)}
+.st-row{display:flex;align-items:center;justify-content:space-between;gap:16px}.st-row b{font-size:15px}
+.st-top{border-top:1px solid var(--line);padding-top:16px}.st-split{justify-content:flex-start;flex-wrap:wrap}
+.st-tg{width:44px;height:24px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;flex:none;transition:background .2s}
+.st-tg i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.st-tg.on{background:var(--accent)}.st-tg.on i{transform:translateX(20px)}
+.st-srv{display:flex;flex-direction:column;gap:8px}
+.st-srv-i{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.st-srv-i:hover{background:rgba(255,255,255,.09)}
+.st-srv-i.on{background:rgba(109,92,255,.2);border-color:rgba(143,130,255,.55)}
+.st-n{width:18px;color:var(--muted);font-weight:700;font-size:14px;text-align:center}.st-nm{font-weight:700;flex:1}
+.st-srv-i em{font-style:normal;font-size:12px;font-weight:700;color:#cfc8ff;margin-right:4px}
+.st-srv-i button{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#e8e8ee}
+.st-srv-i button:hover:not(:disabled){background:rgba(255,255,255,.14)}.st-srv-i button:disabled{opacity:.3;cursor:default}
+.ft{align-items:stretch;gap:22px;max-width:1280px;margin:60px auto 0;border:1px solid var(--line);border-radius:26px;background:rgba(18,18,22,.7);padding:34px clamp(20px,4vw,40px) 26px;width:calc(100% - 2*var(--pad))}
+.ft-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.ft-brand{max-width:420px;display:flex;flex-direction:column;gap:12px}
+.ft-logo{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.06em;color:#e50914;line-height:1}.ft-logo span{color:#fff}
+.ft-links{display:grid;grid-template-columns:repeat(4,auto);gap:14px 40px;align-content:start}
+.ft-links a{font-weight:600;font-size:14px;color:#d6d6de}.ft-links a:hover{color:#fff}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.ft-bot .footer-social{margin-top:0}
+@media(max-width:700px){.ft-links{grid-template-columns:repeat(2,auto)}}
 </style>
 </head>
   <body>
@@ -8164,7 +8195,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "menu-name", children: name }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: "#/list", children: "My List" }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: "#/list?tab=favorites", children: "Favorites" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: openSettings, children: "Settings" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: "#/settings", children: "Settings" }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "menu-social", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "menu-soc dc", href: DISCORD_URL, target: "_blank", rel: "noopener noreferrer", children: [
                   brandIcon(DC_PATH, 16),
@@ -8258,48 +8289,6 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       ] })
     ] }) });
   }
-  function SettingsModal() {
-    const { settingsOpen, closeSettings, region, setRegion, name, setName, clearList, clearFavs, list, favs, notify } = useApp();
-    const [confirm, setConfirm] = (0, import_react3.useState)(null);
-    (0, import_react3.useEffect)(() => {
-      if (!settingsOpen) {
-        setConfirm(null);
-        return;
-      }
-      const f = (e) => e.key === "Escape" && closeSettings();
-      window.addEventListener("keydown", f);
-      return () => window.removeEventListener("keydown", f);
-    }, [settingsOpen, closeSettings]);
-    if (!settingsOpen) return null;
-    const wipe = (k, fn, label) => {
-      if (confirm !== k) {
-        setConfirm(k);
-        return;
-      }
-      fn();
-      setConfirm(null);
-      notify(`${label} cleared`);
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "modal-back", onClick: closeSettings, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dialog", onClick: (e) => e.stopPropagation(), role: "dialog", "aria-label": "Settings", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "modal-x", onClick: closeSettings, "aria-label": "Close settings", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { n: "x" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Settings" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-        "Display name",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { value: name, maxLength: 24, onChange: (e) => setName(e.target.value) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-        "Streaming region",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("select", { value: region, onChange: (e) => setRegion(e.target.value), children: Object.entries(REGIONS).map(([c, n]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: c, children: n }, c)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Controls which services appear under \u201CBrowse by service\u201D." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dialog-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn ghost", disabled: !list.length, onClick: () => wipe("list", clearList, "My List"), children: confirm === "list" ? "Click again to confirm" : `Clear My List (${list.length})` }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn ghost", disabled: !favs.length, onClick: () => wipe("favs", clearFavs, "Favorites"), children: confirm === "favs" ? "Click again to confirm" : `Clear Favorites (${favs.length})` })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn", onClick: closeSettings, children: "Done" })
-    ] }) });
-  }
-
   // src/pages.jsx
   var import_react5 = __toESM(require_react(), 1);
 
@@ -8521,38 +8510,12 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       ] }, s.id)) })
     ] });
   }
-  function Picker() {
-    const { pickerDone, savePicks, skipPicker } = useApp();
-    const [sel, setSel] = (0, import_react5.useState)([]);
-    const a = useAsync(async () => {
-      const d2 = await tmdb("/trending/all/week");
-      return d2.results.map((x) => norm(x)).filter((x) => (x.type === "movie" || x.type === "tv") && x.poster).slice(0, 12);
-    }, []);
-    if (pickerDone || a.status === "error") return null;
-    const has = (t) => sel.some((x) => x.id === t.id && x.type === t.type);
-    const flip = (t) => setSel((p) => has(t) ? p.filter((x) => !(x.id === t.id && x.type === t.type)) : [...p, t]);
-    const need = Math.max(0, 3 - sel.length);
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "row picker", "aria-label": "Pick your favorites", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "row-head", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h2", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("i", { className: "bar" }),
-        "Pick 3 you\u2019d watch again"
-      ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Scroller, { children: a.status === "ok" ? a.data.map((t) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { className: `pick ${has(t) ? "on" : ""}`, onClick: () => flip(t), "aria-pressed": has(t), "aria-label": t.title, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Poster, { path: t.poster, alt: t.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pick-check", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { n: "check", size: 16 }) })
-      ] }, t.type + t.id)) : Array.from({ length: 9 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pick shimmer" }, i)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pick-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: `pill-btn ${need ? "" : "ready"}`, disabled: need > 0, onClick: () => savePicks(sel), children: need ? `Pick ${need} more` : "Save picks" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: "pill-btn flat", onClick: skipPicker, children: "Skip" })
-      ] })
-    ] });
-  }
   function Home() {
     const rows = ROWS.filter((r) => r.on.includes("home"));
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Hero, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ContinueRow, {}),
       rows.filter((r) => r.top10).map((r) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Row, { cfg: r }, r.key)),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Picker, {}),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Services, {}),
       rows.filter((r) => !r.top10).map((r) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Row, { cfg: r }, r.key))
     ] });
@@ -8981,6 +8944,21 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       opened && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: "After joining, tap \u201cAlready joined\u201d to start watching." })
     ] }) });
   }
+
+  var SERVER_NAMES = ["Vidbolt", "Cinezo", "Vidrift", "Vidstuck", "Vidfast"];
+  function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function getServerOrder() { const o = lsGet("jf_srv_order", []); const saved = Array.isArray(o) ? o.filter((n) => SERVER_NAMES.includes(n)) : []; return [...saved, ...SERVER_NAMES.filter((n) => !saved.includes(n))]; }
+  function getDefaultServer() { try { const n = localStorage.getItem("jf_srv_name"); return n && SERVER_NAMES.includes(n) ? n : "Cinezo"; } catch (e) { return "Cinezo"; } }
+  function getHistory() { const h = lsGet("jf_history", []); return Array.isArray(h) ? h : []; }
+  function clearHistory() { lsSet("jf_history", []); window.dispatchEvent(new Event("jf-history")); }
+  function recordHistory(item) {
+    if (lsGet("jf_hist_pause", false)) return;
+    const h = getHistory().filter((x) => !(x.id === item.id && x.type === item.type));
+    lsSet("jf_history", [{ ...item, at: Date.now() }, ...h].slice(0, 20));
+    window.dispatchEvent(new Event("jf-history"));
+  }
+
   function WatchPlayer({ type, id, season = "1", episode = "1" }) {
     const mediaType = type === "anime" ? "tv" : type;
     const data = useAsync(() => tmdb(`/${mediaType}/${id}`), [mediaType, id]);
@@ -9005,6 +8983,10 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       return () => { active = false; };
     }, [type, id, data.data && data.data.id]);
     const title = data.data && (data.data.title || data.data.name) || "JoyFlix Player";
+    (0, import_react5.useEffect)(() => {
+      if (gate || !data.data || !data.data.id) return;
+      recordHistory({ id: data.data.id, type, title: data.data.title || data.data.name, poster: data.data.poster_path, year: ((data.data.release_date || data.data.first_air_date || "") + "").slice(0, 4), season: selectedSeason, episode: selectedEpisode });
+    }, [gate, data.data && data.data.id, selectedSeason, selectedEpisode]);
     const vidboltSrc = type === "anime" ? (anilistId ? `https://vidbolt.st/anime/${anilistId}/${selectedEpisode}` : "") :
       mediaType === "movie" ? `https://vidbolt.st/movie/${id}` :
       `https://vidbolt.st/tv/${id}/${selectedSeason}/${selectedEpisode}`;
@@ -9016,8 +8998,9 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       `https://embed.vidrift.net/embed/tv/${id}/${selectedSeason}/${selectedEpisode}`;
     const vidstuckSrc = mediaType === "movie" ? `https://www.vidstuck.cc/embed/movie/${id}` :
       type !== "anime" ? `https://www.vidstuck.cc/embed/tv/${id}/${selectedSeason}/${selectedEpisode}` : "";
-    const vidfastSrc = mediaType === "movie" ? `https://player.vidfast.vc/movie/${id}` :
-      type !== "anime" ? `https://player.vidfast.vc/tv/${id}/${selectedSeason}/${selectedEpisode}` : "";
+    const apQ = lsGet("jf_autoplay", true) ? "?autoPlay=true&nextButton=true&autoNext=true" : "";
+    const vidfastSrc = mediaType === "movie" ? `https://player.vidfast.vc/movie/${id}${apQ}` :
+      type !== "anime" ? `https://player.vidfast.vc/tv/${id}/${selectedSeason}/${selectedEpisode}${apQ}` : "";
     const seasons = ((data.data && data.data.seasons) || []).filter(x => x.season_number > 0);
     const episodes = (seasonData.data && seasonData.data.episodes) || [];
     const srcs = [
@@ -9026,8 +9009,8 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       { name: "Vidrift", src: vidriftSrc },
       { name: "Vidstuck", src: vidstuckSrc },
       { name: "Vidfast", src: vidfastSrc }
-    ].filter(server => Boolean(server.src));
-    const defaultSrvIdx = Math.max(0, srcs.findIndex(server => server.name === "Cinezo"));
+    ].filter(server => Boolean(server.src)).sort((a, b) => getServerOrder().indexOf(a.name) - getServerOrder().indexOf(b.name));
+    const defaultSrvIdx = Math.max(0, srcs.findIndex(server => server.name === getDefaultServer()));
     const [srvIdx, setSrvIdx] = (0, import_react5.useState)(() => { try { const savedName = localStorage.getItem("jf_srv_name"); const savedIdx = srcs.findIndex(server => server.name === savedName); return savedIdx >= 0 ? savedIdx : defaultSrvIdx; } catch (e) { return defaultSrvIdx; } });
     const [srvOpen, setSrvOpen] = (0, import_react5.useState)(false);
     (0, import_react5.useEffect)(() => {
@@ -9073,6 +9056,94 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       gate && J(JoinPopup, { onDone: () => setGate(false) })
     ] });
   }
+
+  // ===== Settings page, history, footer =====
+  var jx = (...a) => (0, import_jsx_runtime5.jsx)(...a);
+  var jxs = (...a) => (0, import_jsx_runtime5.jsxs)(...a);
+  function ContinueRow() {
+    const [items, setItems] = (0, import_react5.useState)(() => getHistory());
+    (0, import_react5.useEffect)(() => {
+      const f = () => setItems(getHistory());
+      window.addEventListener("jf-history", f);
+      return () => window.removeEventListener("jf-history", f);
+    }, []);
+    if (!items.length) return null;
+    return jxs("section", { className: "row", "aria-label": "Continue Watching", children: [
+      jx("div", { className: "row-head", children: jxs("h2", { children: [jx("i", { className: "bar" }), "Continue Watching"] }) }),
+      jx(Scroller, { children: items.map((t) => jx("div", { className: "card", children: jxs("a", { className: "card-link", draggable: "false", "aria-label": t.title, href: `#/watch/${t.type}/${t.id}${t.type === "movie" ? "" : `?season=${t.season || 1}&episode=${t.episode || 1}`}`, children: [
+        jxs("div", { className: "card-poster", children: [jx(Poster, { path: t.poster, alt: t.title }), jx("span", { className: "badge", children: t.type === "movie" ? "Resume" : `S${t.season || 1} E${t.episode || 1}` })] }),
+        jxs("div", { className: "card-meta", children: [jx("strong", { title: t.title, children: t.title }), jx("span", { children: `${t.year || "TBA"} \u00B7 ${t.type === "movie" ? "Movie" : "TV"}` })] })
+      ] }) }, t.type + t.id)) })
+    ] });
+  }
+  function Toggle({ on, onChange, label }) {
+    return jx("button", { type: "button", role: "switch", "aria-checked": on ? "true" : "false", "aria-label": label, className: `st-tg ${on ? "on" : ""}`, onClick: () => onChange(!on), children: jx("i", {}) });
+  }
+  function SettingsPage() {
+    const { name, setName, region, setRegion, list, favs, clearList, clearFavs, notify } = useApp();
+    const [order, setOrder] = (0, import_react5.useState)(() => getServerOrder());
+    const [def, setDef] = (0, import_react5.useState)(() => getDefaultServer());
+    const [autoplay, setAutoplay] = (0, import_react5.useState)(() => lsGet("jf_autoplay", true));
+    const [paused, setPaused] = (0, import_react5.useState)(() => lsGet("jf_hist_pause", false));
+    const [count, setCount] = (0, import_react5.useState)(() => getHistory().length);
+    const [confirm, setConfirm] = (0, import_react5.useState)(null);
+    const pickDefault = (n) => { try { localStorage.setItem("jf_srv_name", n); } catch (e) {} setDef(n); notify(`${n} is now your default server`); };
+    const move = (i, d) => {
+      const j = i + d;
+      if (j < 0 || j >= order.length) return;
+      const o = order.slice();
+      [o[i], o[j]] = [o[j], o[i]];
+      setOrder(o);
+      lsSet("jf_srv_order", o);
+    };
+    const wipe = (k, fn, label) => { if (confirm !== k) { setConfirm(k); return; } fn(); setConfirm(null); notify(`${label} cleared`); };
+    const arrow = (d) => jx("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", children: jx("path", { d: d === -1 ? "M12 19V5M5 12l7-7 7 7" : "M12 5v14M19 12l-7 7-7-7" }) });
+    const ico = (p) => jx("span", { className: "st-ico", children: jx("svg", { viewBox: "0 0 24 24", width: 20, height: 20, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", children: p }) });
+    return jxs("main", { className: "page st-page", children: [
+      jx("h1", { className: "page-title", children: "Settings" }),
+      jxs("section", { className: "st-card", children: [
+        jxs("div", { className: "st-head", children: [ico(jxs(import_jsx_runtime5.Fragment, { children: [jx("circle", { cx: 12, cy: 8, r: 4 }), jx("path", { d: "M4 21c0-4 4-6 8-6s8 2 8 6" })] })), jxs("div", { children: [jx("h2", { children: "Profile" }), jx("p", { children: "Your name and streaming region." })] })] }),
+        jxs("label", { className: "st-field", children: ["Display name", jx("input", { value: name, maxLength: 24, onChange: (e) => setName(e.target.value) })] }),
+        jxs("label", { className: "st-field", children: ["Streaming region", jx("select", { value: region, onChange: (e) => setRegion(e.target.value), children: Object.entries(REGIONS).map(([c, n]) => jx("option", { value: c, children: n }, c)) }), jx("small", { children: "Controls which services appear under \u201CBrowse by service\u201D." })] }),
+        jxs("div", { className: "st-row st-split", children: [
+          jx("button", { className: "btn ghost small", disabled: !list.length, onClick: () => wipe("list", clearList, "My List"), children: confirm === "list" ? "Click again to confirm" : `Clear My List (${list.length})` }),
+          jx("button", { className: "btn ghost small", disabled: !favs.length, onClick: () => wipe("favs", clearFavs, "Favorites"), children: confirm === "favs" ? "Click again to confirm" : `Clear Favorites (${favs.length})` })
+        ] })
+      ] }),
+      jxs("section", { className: "st-card", children: [
+        jxs("div", { className: "st-head", children: [ico(jx("path", { d: "M7 4l13 8-13 8z" })), jxs("div", { children: [jx("h2", { children: "Playback" }), jx("p", { children: "Configure how your player behaves." })] })] }),
+        jxs("div", { className: "st-row", children: [jxs("div", { children: [jx("b", { children: "Autoplay" }), jx("p", { children: "Automatically play the next episode when one ends." })] }), jx(Toggle, { on: autoplay, label: "Autoplay", onChange: (v) => { setAutoplay(v); lsSet("jf_autoplay", v); } })] })
+      ] }),
+      jxs("section", { className: "st-card", children: [
+        jxs("div", { className: "st-head", children: [ico(jxs(import_jsx_runtime5.Fragment, { children: [jx("rect", { x: 3, y: 3, width: 18, height: 7, rx: 2 }), jx("rect", { x: 3, y: 14, width: 18, height: 7, rx: 2 }), jx("path", { d: "M7 6.5h.01M7 17.5h.01" })] })), jxs("div", { children: [jx("h2", { children: "Servers" }), jx("p", { children: "Tap a server to make it your default. Arrows change the order in the player." })] })] }),
+        jx("div", { className: "st-srv", children: order.map((n, i) => jxs("div", { role: "button", tabIndex: 0, className: `st-srv-i ${n === def ? "on" : ""}`, onClick: () => pickDefault(n), onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickDefault(n); } }, children: [
+          jx("span", { className: "st-n", children: i + 1 }), jx("span", { className: "st-nm", children: n }),
+          n === def && jx("em", { children: "Default" }),
+          jx("button", { type: "button", "aria-label": `Move ${n} up`, disabled: i === 0, onClick: (e) => { e.stopPropagation(); move(i, -1); }, children: arrow(-1) }),
+          jx("button", { type: "button", "aria-label": `Move ${n} down`, disabled: i === order.length - 1, onClick: (e) => { e.stopPropagation(); move(i, 1); }, children: arrow(1) })
+        ] }, n)) })
+      ] }),
+      jxs("section", { className: "st-card", children: [
+        jxs("div", { className: "st-head", children: [ico(jxs(import_jsx_runtime5.Fragment, { children: [jx("circle", { cx: 12, cy: 12, r: 9 }), jx("path", { d: "M12 7v5l3 2" })] })), jxs("div", { children: [jx("h2", { children: "Watch History" }), jx("p", { children: "What you watched, kept in this browser for Continue Watching." })] })] }),
+        jxs("div", { className: "st-row", children: [jxs("div", { children: [jx("b", { children: "Pause Watch History" }), jx("p", { children: "Stop recording what you watch." })] }), jx(Toggle, { on: paused, label: "Pause watch history", onChange: (v) => { setPaused(v); lsSet("jf_hist_pause", v); } })] }),
+        jxs("div", { className: "st-row st-top", children: [jxs("div", { children: [jx("b", { children: "Clear History" }), jx("p", { children: `${count} title${count === 1 ? "" : "s"} in Continue Watching.` })] }), jx("button", { className: "btn glass small", disabled: !count, onClick: () => { clearHistory(); setCount(0); notify("Watch history cleared"); }, children: "Clear" })] })
+      ] })
+    ] });
+  }
+  function SiteFooter() {
+    const L = [["/", "Home"], ["/movies", "Movies"], ["/tv", "TV Series"], ["/anime", "Anime"], ["/genre", "Genre"], ["/list", "My List"], ["/settings", "Settings"]];
+    return jxs("footer", { className: "footer ft", children: [
+      jxs("div", { className: "ft-top", children: [
+        jxs("div", { className: "ft-brand", children: [
+          jxs("a", { href: "#/", className: "ft-logo", children: ["Joy", jx("span", { children: "Flix" })] }),
+          jx("p", { children: "JoyFlix does not host, store, or distribute any media files. All content is sourced from third-party providers." })
+        ] }),
+        jx("nav", { className: "ft-links", "aria-label": "Footer", children: L.map(([p, l]) => jx("a", { href: `#${p}`, children: l }, p)) })
+      ] }),
+      jxs("div", { className: "ft-bot", children: [jx("span", { children: `\u00A9 ${new Date().getFullYear()} JoyFlix \u00B7 Made for movie nights` }), jx(SocialLinks, { className: "footer-social" })] })
+    ] });
+  }
+
   function Missing() {
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("main", { className: "page", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "empty", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: "We couldn\u2019t find that page." }),
@@ -9107,6 +9178,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     else if (seg[0] === "movies") page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Catalog, { scope: "movies" });
     else if (seg[0] === "tv") page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Catalog, { scope: "tv" });
     else if (seg[0] === "anime") page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Catalog, { scope: "anime" });
+    else if (seg[0] === "settings") page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SettingsPage, {});
     else if (seg[0] === "genre") page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Genre, {});
     else if (seg[0] === "list") page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(MyList, { query });
     else if (seg[0] === "search") page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Search, { query });
@@ -9126,15 +9198,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
         " file, then restart the dev server."
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Boundary, { children: page }, path + query.toString()),
-      seg[0] !== "watch" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("footer", { className: "footer", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { children: [
-          "Joy",
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Flix" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "JoyFlix does not host, store, or distribute any media files. All content is sourced from third-party providers." }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SocialLinks, { className: "footer-social" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SettingsModal, {}),
+      seg[0] !== "watch" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SiteFooter, {}),
       toast && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "toast", role: "status", children: toast })
     ] });
   }
