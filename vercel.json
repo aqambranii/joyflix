@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/joyflix_google_analytics_profiton.html" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
