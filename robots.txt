@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /settings
+Disallow: /list
+Disallow: /search
+
+Sitemap: https://joyflix.online/sitemap.xml
