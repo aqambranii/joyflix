@@ -8350,7 +8350,7 @@ body:has(.wpf) #jf-up{display:none!important}
     const active = (p) => p === "/" ? (path === "/" || path === "/home") : path.startsWith(p);
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "brand", href: R("/home"), children: [
-        BFLogo(),
+        (path === "/" || path === "/home") ? null : BFLogo(),
         "Joy",
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Flix" })
       ] }),
