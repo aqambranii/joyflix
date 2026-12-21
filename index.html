@@ -14,7 +14,14 @@
     <meta name="description" content="JoyFlix: watch free movies, Hindi movies free, Hindi dubbed movies, free anime, TV shows and web series online in HD. No signup needed. Stream latest Bollywood, Hollywood, South and anime titles free.">
     <meta name="keywords" content="free movies, watch free movies online, free movies online, hindi movies free, hindi movies free download, hindi dubbed movies, free anime, watch anime free, anime in hindi, anime hindi dubbed, free tv shows, free web series, web series free, watch series online free, bollywood movies free, hollywood movies in hindi, south indian hindi dubbed movies, new movies 2026, latest movies, full hd movies, 1080p movies, 4k movies, free streaming site, free movie streaming, online movies, movies and tv shows, joyflix, joy flix, netflix free, netflix movies free, amazon prime free, disney plus free, hotstar free, crunchyroll free, one piece, naruto, demon slayer, attack on titan, jujutsu kaisen, korean drama, k drama free, turkish drama, netflix web series free, no signup movies, no registration movies">
     <meta name="robots" content="index,follow,max-image-preview:large">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='6' fill='%23e50914'/%3E%3Cpath d='M13 11.5v9l8-4.5z' fill='white'/%3E%3C/svg%3E">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M15.64 25.5Q13.6 25.5 11.94 24.8Q10.27 24.1 9.17 22.76L12.05 19.35Q12.8 20.31 13.59 20.8Q14.38 21.29 15.27 21.29Q17.61 21.29 17.61 18.57V10.59H11.16V6.5H22.83V18.27Q22.83 21.91 20.99 23.71Q19.15 25.5 15.64 25.5Z' fill='%23e50914'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:image" content="https://www.joyflix.online/icon-512.png">
+    <meta name="twitter:image" content="https://www.joyflix.online/icon-512.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="JoyFlix">
     <meta property="og:title" content="JoyFlix - Watch Free Movies, Hindi Movies, Free Anime &amp; TV Shows Online in HD">
@@ -7827,7 +7834,7 @@ body:has(.wpf) #jf-up{display:none!important}
 
   /* ---- JoyFlix v2: path routing helpers ---- */
   (function migrateHistory() { try { const h = JSON.parse(localStorage.getItem("jf_history")); if (Array.isArray(h) && h.some((x) => x && !x.key)) { const n = h.filter((x) => x && x.id && x.type).map((x) => x.key ? x : { key: `${x.type}:${x.id}`, id: x.id, type: x.type, route: x.type, title: x.title, poster: x.poster, year: x.year, season: x.season || 1, episode: x.episode || 1, ts: x.at || Date.now() }); localStorage.setItem("jf_history", JSON.stringify(n)); } } catch (e) {} })();
-  var BFLogo = () => import_react.createElement("svg", { viewBox: "0 0 32 32", "aria-hidden": "true", className: "logo-ic" }, import_react.createElement("rect", { x: 2, y: 6, width: 28, height: 20, rx: 6, fill: "#e50914" }), import_react.createElement("path", { d: "M13 11.5v9l8-4.5z", fill: "#fff" }));
+  var BFLogo = () => import_react.createElement("svg", { viewBox: "0 0 32 32", "aria-hidden": "true", className: "logo-ic" }, import_react.createElement("rect", { width: 32, height: 32, rx: 7, fill: "#000" }), import_react.createElement("path", { d: "M15.64 25.5Q13.6 25.5 11.94 24.8Q10.27 24.1 9.17 22.76L12.05 19.35Q12.8 20.31 13.59 20.8Q14.38 21.29 15.27 21.29Q17.61 21.29 17.61 18.57V10.59H11.16V6.5H22.83V18.27Q22.83 21.91 20.99 23.71Q19.15 25.5 15.64 25.5Z", fill: "#e50914" }));
   var MODE = /^https?:$/.test(location.protocol) ? "path" : "hash";
   var slugify = (t) => String(t || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70).replace(/-+$/, "");
   var sid = (t, id) => { const s = slugify(t); return s ? s + "-" + id : String(id); };
