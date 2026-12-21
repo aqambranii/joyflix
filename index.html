@@ -458,46 +458,55 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(max-width:380px){.nav-ads span{display:none}.nav-links a{padding:10px 9px;font-size:12px}}
 
 /* ===== MOBILE v3: top pill (ads) + bottom tab bar (Home/Search/Browse/My Space) + sheets ===== */
-.m-top,.m-bar,.m-sheet-bg,.m-sheet{display:none}
+.m-top,.m-bar{display:none}
 @media(max-width:760px){
 .nav-wrap{display:none!important}
 .m-top{display:flex;position:fixed;z-index:51;top:calc(12px + env(safe-area-inset-top));right:14px;align-items:center;padding:6px 10px 6px 12px;border-radius:999px;background:rgba(18,18,22,.62);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 8px 28px rgba(0,0,0,.45);transition:transform .3s,opacity .25s}
-.m-top .nav-ads{margin:0;padding:0;border:0;height:22px}
+.m-top{gap:6px;padding:4px 12px 4px 4px}.m-top .icon-btn{width:34px;height:34px}.m-top .nav-ads{margin:0;padding:0 0 0 10px;border:0;border-left:1px solid rgba(255,255,255,.18);border-radius:0;height:22px}
 .m-top .nav-ads span{display:inline;font-size:12px}
 body.ui-hide .m-top{transform:translateY(-160%);opacity:0}
-.m-bar{display:flex;position:fixed;z-index:50;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));padding:4px;gap:2px;border-radius:999px;background:rgba(26,26,32,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 10px 30px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.m-bar{display:flex;position:fixed;z-index:50;left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;border-radius:0;background:rgba(14,14,18,.94);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
 body.ui-hide .m-bar{transform:translateY(160%);opacity:0;pointer-events:none}
 .m-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 5px;border-radius:999px;font-size:10.5px;font-weight:600;color:#9a9aa5;border:1px solid transparent;transition:background .2s,color .2s}
 .m-tab svg{width:20px;height:20px}
 .m-tab.on{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
-.m-sheet-bg{display:block;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:opacity .25s}
-.m-sheet-bg.open{opacity:1;pointer-events:auto}
-.m-sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:71;max-height:86vh;overflow-y:auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#1a1a1d;border:1px solid rgba(255,255,255,.1);border-bottom:0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.m-sheet.open{transform:none}
-.m-grab{width:40px;height:4px;border-radius:9px;background:#4a4a50;margin:2px auto 12px}
-.m-sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.m-sh-head h3{font-size:18px;font-weight:700}
-.m-x{width:34px;height:34px;border-radius:50%;background:#2c2c31;display:grid;place-items:center;color:#fff}
-.m-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.m-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 4px;border-radius:16px;background:#202024;border:1px solid rgba(255,255,255,.12);font-weight:600;font-size:13px;color:#fff;text-align:center}
-.m-tile svg{width:22px;height:22px}
-.m-tile:active{background:#2c2c33}
-.m-list{display:flex;flex-direction:column;gap:6px}
-.m-list a{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#202024;border:1px solid rgba(255,255,255,.12);font-weight:600;font-size:14px}
-.m-list a em{font-style:normal;font-size:12px;background:var(--accent);border-radius:99px;padding:2px 9px}
-.m-name{font-size:14px;color:var(--muted);margin:-8px 0 14px}
-.m-soc{display:flex;gap:10px;margin-top:12px}
-.m-soc a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-weight:600;font-size:13px}
-.m-soc a.dc svg{color:#7983f5}.m-soc a.tg svg{color:#26a5e4}
-#jf-up{bottom:calc(76px + env(safe-area-inset-bottom))}
+#jf-up{bottom:calc(84px + env(safe-area-inset-bottom))}
 body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
 }
-.alt-site{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(40px,9vh,90px);z-index:3;display:flex;align-items:stretch;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;white-space:nowrap}
+.alt-row{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(40px,9vh,90px);z-index:3;display:flex;align-items:center;gap:8px}
+.alt-soc{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s,transform .15s}
+.alt-soc:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.alt-soc.tg svg{color:#26a5e4}.alt-soc.dc svg{color:#7983f5}
+.alt-site{position:relative;display:flex;align-items:stretch;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;white-space:nowrap}
 .alt-tag{padding:7px 14px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;border-right:1px solid rgba(255,255,255,.22)}
 .alt-link{padding:7px 14px;font-size:11px;font-weight:500;color:rgba(255,255,255,.75);transition:background .2s,color .2s}
 .alt-link b{color:#fff;font-weight:800}
 .alt-link:hover{background:rgba(255,255,255,.14);color:#fff}
-@media(max-width:760px){.alt-site{bottom:68px}.alt-tag,.alt-link{padding:6px 11px;font-size:10px}.slide-copy{bottom:104px}}
+@media(max-width:760px){.alt-row{bottom:68px;gap:6px}.alt-soc{width:30px;height:30px}.alt-tag,.alt-link{padding:6px 11px;font-size:10px}.slide-copy{bottom:104px}}
+
+/* ===== Full-screen watch page: player fills screen, Servers on top ===== */
+.wp.wpf{position:fixed;inset:0;z-index:60;max-width:none;width:100%;margin:0;padding:0;min-height:0;display:flex;flex-direction:column;background:#000;overflow:hidden}
+.wpf-bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#000;border-bottom:1px solid #ffffff14;position:relative;z-index:3}
+.wpf-back{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;color:#fff;font-size:20px;line-height:1}
+.wpf-back:hover{background:#ffffff30}
+.wpf-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 16px/1.2 'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.wpf-ep{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.wpf-ep select{background:#17191d;border:1px solid #444;border-radius:8px;padding:7px 8px;color:#fff;font-size:13px;max-width:150px}
+.wpf-nb{width:30px;height:32px;border-radius:8px;border:1px solid #444;background:#17191d;color:#fff;font-size:18px;line-height:1;cursor:pointer}.wpf-nb:disabled{opacity:.35;cursor:default}
+.wpf-sv{margin:0!important;flex:0 0 auto;align-items:flex-end}
+.wpf-sv .wp-svb{height:38px;padding:0 14px;font-size:14px}
+.wpf-sv .wp-svl{top:46px;left:auto;right:0;transform:none}
+.wp.wpf .wp-player{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto;border-radius:0}
+.wpf-note{position:absolute;top:50%;left:0;right:0;text-align:center;z-index:2;margin:0;pointer-events:none}
+body:has(.wpf) #jf-up{display:none!important}
+@media(max-width:700px){
+.wpf-bar{gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;flex-wrap:wrap}
+.wpf-title{font-size:14px}
+.wpf-ep{order:3;width:100%;flex:1 0 100%}
+.wpf-ep select{max-width:none;flex:1;min-width:0}
+.wpf-sv .wp-svb{height:34px;padding:0 12px;font-size:13px}
+.wpf-sv .wp-svb span{display:inline}
+}
 </style>
 </head>
   <body>
@@ -8329,17 +8338,8 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
   var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
   var LINKS = [["/", "Home"], ["/movies", "Movies"], ["/tv", "TV"], ["/anime", "Anime"], ["/genre", "Genre"], ["/list", "My List"]];
   function Navbar({ path }) {
-    const { openSettings, name, list } = useApp();
+    const { list } = useApp();
     const [searchOpen, setSearchOpen] = (0, import_react3.useState)(false);
-    const [menu, setMenu] = (0, import_react3.useState)(false);
-    const menuRef = (0, import_react3.useRef)(null);
-    (0, import_react3.useEffect)(() => {
-      const f = (e) => {
-        if (menu && menuRef.current && !menuRef.current.contains(e.target)) setMenu(false);
-      };
-      document.addEventListener("mousedown", f);
-      return () => document.removeEventListener("mousedown", f);
-    }, [menu]);
     const active = (p) => p === "/" ? (path === "/" || path === "/home") : path.startsWith(p);
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "brand", href: R("/home"), children: [
@@ -8354,26 +8354,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
         ] }, p)) }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "nav-div" }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "nav-icons", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(AdsToggle, { className: "nav-ads" }), /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "icon-btn", onClick: () => setSearchOpen(true), "aria-label": "Search", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { n: "search" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "menu-host", ref: menuRef, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "icon-btn", onClick: () => setMenu((m) => !m), "aria-label": "Profile", "aria-expanded": menu, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { n: "user" }) }),
-            menu && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "menu", onClick: () => setMenu(false), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "menu-name", children: name }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: R("/list"), children: "My List" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: R("/list?tab=favorites"), children: "Favorites" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: R("/settings"), children: "Settings" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "menu-social", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "menu-soc dc", href: DISCORD_URL, target: "_blank", rel: "noopener noreferrer", children: [
-                  brandIcon(DC_PATH, 16),
-                  "Discord"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "menu-soc tg", href: TELEGRAM_URL, target: "_blank", rel: "noopener noreferrer", children: [
-                  brandIcon(TG_PATH, 16),
-                  "Telegram"
-                ] })
-              ] })
-            ] })
-          ] })
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(AdsToggle, { className: "nav-ads" }), /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "icon-btn", onClick: () => setSearchOpen(true), "aria-label": "Search", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { n: "search" }) })
         ] })
       ] }) }),
       bfh(MobileNav, { path, openSearch: () => setSearchOpen(true) }),
@@ -8381,53 +8362,26 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     ] });
   }
   function MobileNav({ path, openSearch }) {
-    const { name, list } = useApp();
-    const [sheet, setSheet] = (0, import_react3.useState)(null);
-    const close = () => setSheet(null);
     const svg = (kids) => bfh("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, ...kids);
     const P = (d) => bfh("path", { d, key: d });
     const ico = {
       home: () => svg([P("M3 11l9-8 9 8"), P("M5 10v10h5v-6h4v6h5V10")]),
       search: () => svg([bfh("circle", { cx: 11, cy: 11, r: 7, key: "c" }), P("M21 21l-4.3-4.3")]),
-      browse: () => svg([bfh("rect", { x: 3, y: 3, width: 7.5, height: 7.5, rx: 2, key: "a" }), bfh("rect", { x: 13.5, y: 3, width: 7.5, height: 7.5, rx: 2, key: "b" }), bfh("rect", { x: 3, y: 13.5, width: 7.5, height: 7.5, rx: 2, key: "c" }), bfh("rect", { x: 13.5, y: 13.5, width: 7.5, height: 7.5, rx: 2, key: "d" })]),
-      user: () => svg([bfh("circle", { cx: 12, cy: 8, r: 4, key: "c" }), P("M4 21c0-4 4-6 8-6s8 2 8 6")]),
       movie: () => svg([P("M5 8h14l-1.5 12h-11z"), P("M8 8l1-4h6l1 4"), P("M10 12v5M14 12v5")]),
       tv: () => svg([bfh("rect", { x: 3, y: 7, width: 18, height: 13, rx: 3, key: "r" }), P("M8 3l4 4 4-4")]),
-      genre: () => svg([P("M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"), P("M7.5 7.5h.01")]),
-      anime: () => svg([P("M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"), P("M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z")]),
-      x: () => bfh(Icon, { n: "x", size: 22 })
+      anime: () => svg([P("M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"), P("M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z")])
     };
     const isHome = path === "/" || path === "/home";
-    const inBrowse = ["/movies", "/tv", "/anime", "/genre"].some((x) => path.startsWith(x));
-    const inSpace = path.startsWith("/list") || path.startsWith("/settings");
     const tab = (cls, label, icon, props) => bfh(props.href ? "a" : "button", { className: "m-tab " + cls, "aria-label": label, ...props }, icon(), label);
-    const sheetEl = (id, title, body) => [
-      bfh("div", { className: "m-sheet-bg" + (sheet === id ? " open" : ""), onClick: close, key: id + "bg" }),
-      bfh("div", { className: "m-sheet" + (sheet === id ? " open" : ""), role: "dialog", "aria-label": title, key: id }, bfh("div", { className: "m-grab" }),
-        bfh("div", { className: "m-sh-head" }, bfh("h3", null, title), bfh("button", { className: "m-x", onClick: close, "aria-label": "Close" }, ico.x())), ...body)
-    ];
     return bfh(import_react3.Fragment || "div", null,
       bfh("div", { className: "m-top" },
+        bfh("button", { className: "icon-btn", onClick: openSearch, "aria-label": "Search" }, bfh(Icon, { n: "search" })),
         bfh(AdsToggle, { className: "nav-ads" })),
       bfh("nav", { className: "m-bar", "aria-label": "Mobile" },
-        tab(isHome && !sheet ? "on" : "", "Home", ico.home, { href: R("/home"), onClick: close }),
-        tab("", "Search", ico.search, { onClick: () => { close(); openSearch(); } }),
-        tab(sheet === "browse" || (inBrowse && !sheet) ? "on" : "", "Browse", ico.browse, { onClick: () => setSheet(sheet === "browse" ? null : "browse") }),
-        tab(sheet === "space" || (inSpace && !sheet) ? "on" : "", "My Space", ico.user, { onClick: () => setSheet(sheet === "space" ? null : "space") })),
-      ...sheetEl("browse", "Browse", [
-        bfh("div", { className: "m-grid" },
-          [["/movies", "Movies", ico.movie], ["/tv", "TV Shows", ico.tv], ["/anime", "Anime", ico.anime], ["/genre", "Genre", ico.genre]].map(([p, l, ic]) => bfh("a", { className: "m-tile", href: R(p), onClick: close, key: p }, ic(), l)))
-      ]),
-      ...sheetEl("space", "My Space", [
-        bfh("div", { className: "m-name" }, name),
-        bfh("div", { className: "m-list" },
-          bfh("a", { href: R("/list"), onClick: close }, "My List", list.length > 0 && bfh("em", null, list.length)),
-          bfh("a", { href: R("/list?tab=favorites"), onClick: close }, "Favorites"),
-          bfh("a", { href: R("/settings"), onClick: close }, "Settings")),
-        bfh("div", { className: "m-soc" },
-          bfh("a", { className: "dc", href: DISCORD_URL, target: "_blank", rel: "noopener noreferrer" }, brandIcon(DC_PATH, 16), "Discord"),
-          bfh("a", { className: "tg", href: TELEGRAM_URL, target: "_blank", rel: "noopener noreferrer" }, brandIcon(TG_PATH, 16), "Telegram"))
-      ])
+        tab(isHome ? "on" : "", "Home", ico.home, { href: R("/home") }),
+        tab(path.startsWith("/movies") ? "on" : "", "Movies", ico.movie, { href: R("/movies") }),
+        tab(path.startsWith("/tv") ? "on" : "", "TV", ico.tv, { href: R("/tv") }),
+        tab(path.startsWith("/anime") ? "on" : "", "Anime", ico.anime, { href: R("/anime") }))
     );
   }
   function SearchOverlay({ onClose }) {
@@ -8506,49 +8460,6 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       ] })
     ] }) });
   }
-  function SettingsModal() {
-    const { settingsOpen, closeSettings, region, setRegion, name, setName, clearList, clearFavs, list, favs, notify } = useApp();
-    const [confirm, setConfirm] = (0, import_react3.useState)(null);
-    (0, import_react3.useEffect)(() => {
-      if (!settingsOpen) {
-        setConfirm(null);
-        return;
-      }
-      const f = (e) => e.key === "Escape" && closeSettings();
-      window.addEventListener("keydown", f);
-      return () => window.removeEventListener("keydown", f);
-    }, [settingsOpen, closeSettings]);
-    if (!settingsOpen) return null;
-    const wipe = (k, fn, label) => {
-      if (confirm !== k) {
-        setConfirm(k);
-        return;
-      }
-      fn();
-      setConfirm(null);
-      notify(`${label} cleared`);
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "modal-back", onClick: closeSettings, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dialog", onClick: (e) => e.stopPropagation(), role: "dialog", "aria-label": "Settings", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "modal-x", onClick: closeSettings, "aria-label": "Close settings", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { n: "x" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Settings" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-        "Display name",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { value: name, maxLength: 24, onChange: (e) => setName(e.target.value) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-        "Streaming region",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("select", { value: region, onChange: (e) => setRegion(e.target.value), children: Object.entries(REGIONS).map(([c, n]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: c, children: n }, c)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Controls which services appear under \u201CBrowse by service\u201D." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dialog-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn ghost", disabled: !list.length, onClick: () => wipe("list", clearList, "My List"), children: confirm === "list" ? "Click again to confirm" : `Clear My List (${list.length})` }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn ghost", disabled: !favs.length, onClick: () => wipe("favs", clearFavs, "Favorites"), children: confirm === "favs" ? "Click again to confirm" : `Clear Favorites (${favs.length})` })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn", onClick: closeSettings, children: "Done" })
-    ] }) });
-  }
-
-  // src/pages.jsx
   var import_react5 = __toESM(require_react(), 1);
 
   // src/Hero.jsx
@@ -8669,9 +8580,12 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dots", children: items.map((_, k) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: k === i ? "on" : "", onClick: () => setI(k), "aria-label": `Show slide ${k + 1}` }, k)) }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { onClick: () => go(1), "aria-label": "Next", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { n: "right", size: 18 }) })
       ] }),
-      bfh("div", { className: "alt-site" },
-        bfh("span", { className: "alt-tag" }, "ALTERNATE SITE"),
-        bfh("a", { className: "alt-link", href: "https://blueflix.online", target: "_blank", rel: "noopener noreferrer" }, "Also stream on ", bfh("b", null, "BlueFlix"), " \u2197"))
+      bfh("div", { className: "alt-row" },
+        bfh("a", { className: "alt-soc tg", href: TELEGRAM_URL, target: "_blank", rel: "noopener noreferrer", "aria-label": "Telegram" }, brandIcon(TG_PATH, 18)),
+        bfh("a", { className: "alt-soc dc", href: DISCORD_URL, target: "_blank", rel: "noopener noreferrer", "aria-label": "Discord" }, brandIcon(DC_PATH, 18)),
+        bfh("div", { className: "alt-site" },
+          bfh("span", { className: "alt-tag" }, "ALTERNATE SITE"),
+          bfh("a", { className: "alt-link", href: "https://blueflix.online", target: "_blank", rel: "noopener noreferrer" }, "Also stream on ", bfh("b", null, "BlueFlix"), " \u2197")))
     ] });
   }
 
@@ -8810,46 +8724,6 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
           bfh("div", { className: "card-poster" }, bfh(Poster, { path: t.poster, alt: t.title })),
           bfh("div", { className: "card-meta" }, bfh("strong", { title: t.title }, t.title), bfh("span", null, t.type === "tv" ? `S${t.season || 1} \u00B7 E${t.episode || 1}` : "Movie")))))));
   }
-  function SettingsPage() {
-    const adsEnabled = useAdsState();
-    const [adsAuto, setAdsAuto] = (0, import_react5.useState)(() => load("jf_ads_auto", true) !== false);
-    const { name, setName, region, setRegion, list, favs, clearList, clearFavs, notify } = useApp();
-    const [order, setOrd] = (0, import_react5.useState)(getServerOrder);
-    const [paused, setPausedS] = (0, import_react5.useState)(() => load("jf_hist_paused", false));
-    const [hist, setHist] = (0, import_react5.useState)(() => load("jf_history", []));
-    const [confirm, setConfirm] = (0, import_react5.useState)(null);
-    const commit = (o) => { setOrd(o); setServerOrder(o); };
-    const makeDefault = (n) => { if (order[0] === n) return; commit([n, ...order.filter((x) => x !== n)]); notify(`${n} is now your default server`); };
-    const move = (i, d2) => { const o = order.slice(); const j = i + d2; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; commit(o); };
-    const wipe = (k, fn, label) => { if (confirm !== k) { setConfirm(k); return; } fn(); setConfirm(null); notify(`${label} cleared`); };
-    const card = (icon, title, sub, children) => bfh("section", { className: "st-card" },
-      bfh("div", { className: "st-head" }, bfh("span", { className: "st-ico" }, bfIco(icon)), bfh("div", null, bfh("h2", null, title), bfh("p", null, sub))),
-      children);
-    const row = (title, sub, control) => bfh("div", { className: "st-row" }, bfh("div", null, bfh("b", null, title), sub && bfh("small", null, sub)), control);
-    return bfh("main", { className: "st" },
-      bfh("h1", null, "Settings"),
-      card(IC_USER, "Profile", "Your name and region.", bfh(import_react5.Fragment, null,
-        row("Display name", null, bfh("input", { value: name, maxLength: 24, onChange: (e) => setName(e.target.value), "aria-label": "Display name" })),
-        row("Streaming region", "Controls which platforms show titles.", bfh("select", { value: region, onChange: (e) => setRegion(e.target.value), "aria-label": "Streaming region" }, Object.entries(REGIONS).map(([c, n]) => bfh("option", { value: c, key: c }, n)))),
-        row("Clear My List", `${list.length} titles saved.`, bfh("button", { className: "st-btn", disabled: !list.length, onClick: () => wipe("list", clearList, "My List") }, confirm === "list" ? "Confirm" : "Clear")),
-        row("Clear Favorites", `${favs.length} titles saved.`, bfh("button", { className: "st-btn", disabled: !favs.length, onClick: () => wipe("favs", clearFavs, "Favorites") }, confirm === "favs" ? "Confirm" : "Clear")))),
-      card(IC_AD, "Advertisements", "Manage how advertisements are displayed on the site.",
-        bfh(import_react5.Fragment, null,
-        row("Enable Advertisements", "Ads help keep JoyFlix free for everyone. Your choice is saved and the page reloads to apply it.", bfh(BFToggle, { on: adsEnabled, label: "Enable advertisements", onChange: (v) => setAds(v) })),
-        row("Auto-enable Ads on Refresh", "Agar ads off hon, to site refresh karne par ads khud on ho jayengi.", bfh(BFToggle, { on: adsAuto, label: "Auto-enable ads on refresh", onChange: (v) => { setAdsAuto(v); save("jf_ads_auto", v); } })))),
-      card(IC_CLOCK, "Watch History", "What you watched, kept in this browser for Continue Watching.", bfh(import_react5.Fragment, null,
-        row("Pause Watch History", "Stop recording what you watch.", bfh(BFToggle, { on: paused, label: "Pause watch history", onChange: (v) => { setPausedS(v); save("jf_hist_paused", v); } })),
-        row("Clear History", `${hist.length} title${hist.length === 1 ? "" : "s"} in Continue Watching.`, bfh("button", { className: "st-btn", disabled: !hist.length, onClick: () => wipe("hist", () => { save("jf_history", []); setHist([]); }, "Watch history") }, confirm === "hist" ? "Confirm" : "Clear")))),
-      card(IC_SERVER, "Servers", "The top server opens first. Click a server to make it your default, or use the arrows to reorder.",
-        bfh("div", { className: "sv-list" }, order.map((n, i) => bfh("div", { className: "sv" + (i === 0 ? " def" : ""), key: n, role: "button", tabIndex: 0, onClick: () => makeDefault(n), onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); makeDefault(n); } } },
-          bfh("span", { className: "sv-n" }, i + 1),
-          bfh("span", { className: "sv-name" }, n),
-          i === 0 && bfh("span", { className: "sv-def" }, "Default"),
-          bfh("span", { className: "sv-arrows" },
-            bfh("button", { "aria-label": `Move ${n} up`, disabled: i === 0, onClick: (e) => { e.stopPropagation(); move(i, -1); } }, bfIco(IC_UP, 16)),
-            bfh("button", { "aria-label": `Move ${n} down`, disabled: i === order.length - 1, onClick: (e) => { e.stopPropagation(); move(i, 1); } }, bfIco(IC_DOWN, 16)))))))
-    );
-  }
   function Picker() {
     const { pickerDone, savePicks, skipPicker } = useApp();
     const [sel, setSel] = (0, import_react5.useState)([]);
@@ -8955,7 +8829,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
           " \xB7 data from TMDB / JustWatch"
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(PagedGrid, { p, empty: `TMDB has no ${type === "tv" ? "shows" : "movies"} listed for ${svc.name} in ${REGIONS[region]}. Try another region in Settings.` })
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(PagedGrid, { p, empty: `TMDB has no ${type === "tv" ? "shows" : "movies"} listed for ${svc.name} in ${REGIONS[region]}.` })
     ] });
   }
   function Genre() {
@@ -9279,8 +9153,8 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     if (combined.includes("doraemon") || combined.includes("doremon")) return combined.includes("2005") ? 8687 : 2471;
     return null;
   }
-  var DISCORD_URL = "https://discord.gg/W4pYytkM7";
-  var TELEGRAM_URL = "https://t.me/blueflixx";
+  var DISCORD_URL = "https://discord.gg/8GmX96MzQ";
+  var TELEGRAM_URL = "https://t.me/joyflixxx";
   var TG_PATH = "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z";
   var DC_PATH = "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z";
   var brandIcon = (d, size) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d }) });
@@ -9366,6 +9240,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       { name: "Vidstuck", src: vidstuckSrc },
       { name: "Vidfast", src: vidfastSrc }
     ].filter(server => Boolean(server.src));
+    const srvList = srcs.slice();
     const srvOrder = getServerOrder();
     srcs.sort((a, b) => srvOrder.indexOf(a.name) - srvOrder.indexOf(b.name));
     const defaultSrvIdx = 0;
@@ -9411,32 +9286,32 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       const off = setTimeout(() => window.removeEventListener("scroll", top), 4000);
       return () => { ts.forEach(clearTimeout); clearTimeout(off); window.removeEventListener("scroll", top); evs.forEach((e) => window.removeEventListener(e, mark)); };
     }, [gate, curSrc]);
-    return JS("main", { className: "wp", children: [
-      JS("a", { className: "wp-logo", href: R("/home"), children: [BFLogo(), "Joy", J("span", { children: "Flix" })] }),
-      J("a", { className: "wp-back", href: dpath(type, id, data.data ? title : null), children: "\u2190 Back to details" }),
-      J("h1", { className: "wp-title", children: title }),
-      data.status === "loading" && J("div", { className: "wp-note", children: "Loading player\u2026" }),
-      type === "anime" && animeLookup === "loading" && J("div", { className: "wp-note", children: "Finding anime player\u2026" }),
-      type === "anime" && animeLookup === "missing" && J("div", { className: "wp-note", children: "Could not match this anime on AniList." }),
-      (gate || data.status === "loading" || animeLookup === "loading") && J("div", { className: "wp-player wp-hold" }),
-      curSrc && !gate && J("div", { className: "wp-player", children: J("iframe", { key: curSrc, src: curSrc, title: `Watch ${title}`, allow: "autoplay; fullscreen; picture-in-picture", allowFullScreen: true, referrerPolicy: "origin" }) }),
-      !curSrc && !gate && data.status !== "loading" && animeLookup !== "loading" && J("div", { className: "wp-player wp-empty", children: "Player unavailable" }),
-      srcs.length > 0 && JS("div", { className: "wp-sv", children: [
-        JS("button", { className: "wp-svb", "aria-label": "Servers", "aria-expanded": srvOpen ? "true" : "false", title: "Select server", onClick: () => setSrvOpen(o => !o), children: [svIcon, J("span", { children: "Servers" }), caret] }),
-        J("p", { className: "wp-svhint", children: ["Having issues? ", J("strong", { children: "Switch server" }), " — your pick becomes your default"] }),
-        srvOpen && J("div", { className: "wp-svl", children: srcs.map((server, n) => J("button", { className: n === cur ? "on" : "", onClick: () => { const nm = srcs[n].name; setServerOrder([nm, ...getServerOrder().filter(x => x !== nm)]); setSrvIdx(0); setSrvOpen(false); }, children: server.name }, n)) })
-      ] }),
-      mediaType === "tv" && JS("div", { className: "wp-ep", children: [
-        JS("div", { className: "wp-epnav", children: [
-          J("button", { className: "btn", disabled: !hasPrev, onClick: () => setSelectedEpisode(episodes[epIdx - 1].episode_number), children: "\u2039 Previous" }),
-          J("button", { className: "btn", disabled: !hasNext, onClick: () => setSelectedEpisode(episodes[epIdx + 1].episode_number), children: "Next \u203A" }),
-          J("span", { children: `Season ${selectedSeason}, episode ${selectedEpisode}` })
+    (0, import_react5.useEffect)(() => {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => { document.body.style.overflow = prev; };
+    }, []);
+    return JS("main", { className: "wp wpf", children: [
+      JS("div", { className: "wpf-bar", children: [
+        J("a", { className: "wpf-back", href: dpath(type, id, data.data ? title : null), "aria-label": "Back", title: "Back", children: "\u2190" }),
+        J("span", { className: "wpf-title", children: title }),
+        mediaType === "tv" && JS("div", { className: "wpf-ep", children: [
+          J("button", { className: "wpf-nb", disabled: !hasPrev, "aria-label": "Previous episode", onClick: () => setSelectedEpisode(episodes[epIdx - 1].episode_number), children: "\u2039" }),
+          J("select", { "aria-label": "Season", value: selectedSeason, onChange: e => { setSelectedSeason(Number(e.target.value)); setSelectedEpisode(1); }, children: seasons.map(x => J("option", { value: x.season_number, children: `S${x.season_number}` }, x.season_number)) }),
+          J("select", { "aria-label": "Episode", value: selectedEpisode, onChange: e => setSelectedEpisode(Number(e.target.value)), children: episodes.length ? episodes.map(x => J("option", { value: x.episode_number, children: `E${x.episode_number}${x.name ? ` \u00B7 ${x.name}` : ""}` }, x.episode_number)) : J("option", { value: selectedEpisode, children: `E${selectedEpisode}` }) }),
+          J("button", { className: "wpf-nb", disabled: !hasNext, "aria-label": "Next episode", onClick: () => setSelectedEpisode(episodes[epIdx + 1].episode_number), children: "\u203A" })
         ] }),
-        JS("div", { className: "wp-sel", children: [
-          JS("label", { children: ["Season ", J("select", { value: selectedSeason, onChange: e => { setSelectedSeason(Number(e.target.value)); setSelectedEpisode(1); }, children: seasons.map(x => J("option", { value: x.season_number, children: x.name || `Season ${x.season_number}` }, x.season_number)) })] }),
-          JS("label", { children: ["Episode ", J("select", { value: selectedEpisode, onChange: e => setSelectedEpisode(Number(e.target.value)), children: episodes.length ? episodes.map(x => J("option", { value: x.episode_number, children: `Episode ${x.episode_number}${x.name ? ` \u00B7 ${x.name}` : ""}` }, x.episode_number)) : J("option", { value: selectedEpisode, children: seasonData.status === "loading" ? "Loading episodes\u2026" : `Episode ${selectedEpisode}` }) })] })
+        srcs.length > 0 && JS("div", { className: "wp-sv wpf-sv", children: [
+          JS("button", { className: "wp-svb", "aria-label": "Servers", "aria-expanded": srvOpen ? "true" : "false", title: "Select server", onClick: () => setSrvOpen(o => !o), children: [svIcon, J("span", { children: "Servers" }), caret] }),
+          srvOpen && J("div", { className: "wp-svl", children: srvList.map((server, n) => J("button", { className: srcs[cur] && server.name === srcs[cur].name ? "on" : "", onClick: () => { const nm = server.name; setServerOrder([nm, ...getServerOrder().filter(x => x !== nm)]); setSrvIdx(0); setSrvOpen(false); }, children: server.name }, server.name)) })
         ] })
       ] }),
+      data.status === "loading" && J("div", { className: "wp-note wpf-note", children: "Loading player\u2026" }),
+      type === "anime" && animeLookup === "loading" && J("div", { className: "wp-note wpf-note", children: "Finding anime player\u2026" }),
+      type === "anime" && animeLookup === "missing" && J("div", { className: "wp-note wpf-note", children: "Could not match this anime on AniList." }),
+      (gate || (!curSrc && (data.status === "loading" || animeLookup === "loading"))) && J("div", { className: "wp-player wp-hold" }),
+      curSrc && !gate && J("div", { className: "wp-player", children: J("iframe", { key: curSrc, src: curSrc, title: `Watch ${title}`, allow: "autoplay; fullscreen; picture-in-picture", allowFullScreen: true, referrerPolicy: "origin" }) }),
+      !curSrc && !gate && data.status !== "loading" && animeLookup !== "loading" && J("div", { className: "wp-player wp-empty", children: "Player unavailable" }),
       gate && J(JoinPopup, { onDone: () => setGate(false) })
     ] });
   }
@@ -9487,7 +9362,6 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     else if (seg[0] === "person" && seg[1]) page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Person, { id: seg[1] });
     else if (seg[0] === "title" && seg[1] && seg[2]) page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Details, { type: seg[1], id: idOf(seg[2]) });
     else if (seg[0] === "watch" && seg[1] && seg[2]) { const _s = seg.slice(3).find((x) => /^season-\d+$/.test(x)), _e = seg.slice(3).find((x) => /^episode-\d+$/.test(x)); page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(WatchPlayer, { type: seg[1], id: idOf(seg[2]), season: _s ? _s.slice(7) : query.get("season") || "1", episode: _e ? _e.slice(8) : query.get("episode") || "1" }); }
-    else if (seg[0] === "settings") page = bfh(SettingsPage);
     else page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Missing, {});
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
       !seg.length || seg[0] !== "watch" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Navbar, { path }) : null,
@@ -9506,13 +9380,12 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
             bfh("p", null, "JoyFlix does not host, store, or distribute any media files. All content is sourced from third-party providers."),
             bfh("p", { className: "fine" }, "Watch free movies online, Hindi movies free, Hindi dubbed movies, free anime, anime in Hindi, free TV shows, web series, Bollywood, Hollywood, South Indian and K-drama in HD on JoyFlix.")),
           bfh("nav", { className: "cz-links", "aria-label": "Footer" },
-            [["/home", "Home"], ["/movies", "Movies"], ["/tv", "TV Shows"], ["/anime", "Anime"], ["/genre", "Genre"], ["/list", "My List"], ["/list?tab=favorites", "Favorites"], ["/settings", "Settings"]].map(([p, l]) => bfh("a", { href: R(p), key: p }, l)),
+            [["/home", "Home"], ["/movies", "Movies"], ["/tv", "TV Shows"], ["/anime", "Anime"], ["/genre", "Genre"], ["/list", "My List"], ["/list?tab=favorites", "Favorites"]].map(([p, l]) => bfh("a", { href: R(p), key: p }, l)),
             bfh("a", { href: DISCORD_URL, target: "_blank", rel: "noopener noreferrer", key: "dc" }, "Discord"),
             bfh("a", { href: TELEGRAM_URL, target: "_blank", rel: "noopener noreferrer", key: "tg" }, "Telegram"))),
         bfh("div", { className: "cz-bot" },
           bfh("span", null, "\u00A9 2026 JoyFlix \u00B7 Made for movie nights"),
           bfh(SocialLinks, { className: "footer-social" }))),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SettingsModal, {}),
       toast && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "toast", role: "status", children: toast })
     ] });
   }
@@ -9587,7 +9460,7 @@ addEventListener('scroll',function(){var y=scrollY,d=y-ly;up.classList.toggle('s
  if(!mq.matches){B.classList.remove('ui-hide');return}
  if(y<=30){B.classList.remove('ui-hide');ly=y;return}
  if(Math.abs(d)<6)return;ly=y;
- if(d>0){if(!document.querySelector('.menu'))B.classList.add('ui-hide')}else B.classList.remove('ui-hide')},{passive:true});
+ if(d>0){}else B.classList.remove('ui-hide')},{passive:true});
 })();
 </script>
 </body>
