@@ -514,6 +514,8 @@ body:has(.wpf) #jf-up{display:none!important}
 .wpf-sv .wp-svb{height:34px;padding:0 12px;font-size:13px}
 .wpf-sv .wp-svb span{display:inline}
 }
+
+@media (min-width:701px){.wpf-bar .wpf-ep{position:absolute;left:50%;transform:translateX(-50%);bottom:8px}.wpf-bar .wpf-title{max-width:calc(50% - 200px)}.wpf-bar .wpf-sv{margin-left:auto!important}.wpf-ep select{min-width:76px;height:34px}}
 </style>
 </head>
   <body>
@@ -7886,21 +7888,13 @@ body:has(.wpf) #jf-up{display:none!important}
     });
   })();
 
-  var ALL_SERVERS = ["Cinezo", "Vidbolt", "Vidrift", "Vidstuck", "Vidfast"];
+  var ALL_SERVERS = ["PVR Play", "Cinezo", "Vidbolt", "Vidrift", "Vidstuck", "Vidfast"];
+  // PVR Play is the default on every visit; a manual switch lasts only until reload.
+  var serverOrder = ALL_SERVERS.slice();
   function getServerOrder() {
-    let o = load("jf_server_order", null);
-    if (!Array.isArray(o)) {
-      o = ALL_SERVERS.slice();
-      try {
-        const legacy = localStorage.getItem("jf_srv_name");
-        if (legacy && o.indexOf(legacy) > 0) { o.splice(o.indexOf(legacy), 1); o.unshift(legacy); }
-      } catch (e) {}
-    }
-    o = o.filter((n) => ALL_SERVERS.indexOf(n) >= 0);
-    ALL_SERVERS.forEach((n) => { if (o.indexOf(n) < 0) o.push(n); });
-    return o;
+    return serverOrder.slice();
   }
-  var setServerOrder = (o) => save("jf_server_order", o);
+  var setServerOrder = (o) => { serverOrder = o.slice(); };
   var adsOn = () => window.__jfAdsOn !== false;
   var setAds = (on) => {
     window.__jfAdsOn = !!on;
@@ -9099,8 +9093,7 @@ body:has(.wpf) #jf-up{display:none!important}
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { children: ["Episode ", /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "number", min: 1, max: 999, value: episode, onChange: e => setEpisode(Math.max(1, Number(e.target.value) || 1)) })] })
           ] }),
           type === "anime" && animeLookup === "loading" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "muted small-print", children: "Finding AniList ID…" }),
-          type === "anime" && animeLookup === "missing" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "muted small-print", children: "AniList ID could not be matched for this title." }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "vidrift-frame", children: (type === "anime" && anilistId) || mediaType === "movie" || mediaType === "tv" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("iframe", { key: `${type}-${id}-${season}-${episode}-${anilistId || ""}`, src: type === "anime" ? `https://vidbolt.st/anime/${anilistId}/${episode}` : mediaType === "movie" ? `https://vidbolt.st/movie/${id}` : `https://vidbolt.st/tv/${id}/${season}/${episode}`, title: `Watch ${title}`, allow: "autoplay; fullscreen; picture-in-picture", allowFullScreen: true, loading: "lazy", referrerPolicy: "origin" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "vidrift-placeholder", children: "Player will appear when the AniList match is found." }) })
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "vidrift-frame", children: (type === "anime" && animeLookup !== "loading") || mediaType === "movie" || mediaType === "tv" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("iframe", { key: `${type}-${id}-${season}-${episode}-${anilistId || ""}`, src: type === "anime" && anilistId ? `https://vidbolt.st/anime/${anilistId}/${episode}` : mediaType === "movie" ? `https://vidbolt.st/movie/${id}` : `https://vidbolt.st/tv/${id}/${season}/${episode}`, title: `Watch ${title}`, allow: "autoplay; fullscreen; picture-in-picture", allowFullScreen: true, loading: "lazy", referrerPolicy: "origin" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "vidrift-placeholder", children: "Player will appear when the AniList match is found." }) })
         ] }),
         ((_i = (_h = m.credits) == null ? void 0 : _h.cast) == null ? void 0 : _i.length) > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "d-sec", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { children: "Cast" }),
@@ -9225,22 +9218,29 @@ body:has(.wpf) #jf-up{display:none!important}
       return () => { active = false; };
     }, [type, id, data.data && data.data.id]);
     const title = data.data && (data.data.title || data.data.name) || "JoyFlix Player";
-    const vidboltSrc = type === "anime" ? (anilistId ? `https://vidbolt.st/anime/${anilistId}/${selectedEpisode}` : "") :
+    const vidboltSrc = type === "anime" && anilistId && selectedSeason === 1 ? `https://vidbolt.st/anime/${anilistId}/${selectedEpisode}` :
+      type === "anime" && animeLookup === "loading" ? "" :
       mediaType === "movie" ? `https://vidbolt.st/movie/${id}` :
       `https://vidbolt.st/tv/${id}/${selectedSeason}/${selectedEpisode}`;
-    const cinezoSrc = type === "anime" ? (anilistId ? `https://player.cinezo.live/embed/anime/${anilistId}/${selectedEpisode}?dub=true` : "") :
+    const cinezoSrc = type === "anime" && anilistId && selectedSeason === 1 ? `https://player.cinezo.live/embed/anime/${anilistId}/${selectedEpisode}?dub=true` :
+      type === "anime" && animeLookup === "loading" ? "" :
       mediaType === "movie" ? `https://player.cinezo.live/embed/movie/${id}` :
       `https://player.cinezo.live/embed/tv/${id}/${selectedSeason}/${selectedEpisode}`;
-    const vidriftSrc = type === "anime" ? (anilistId ? `https://embed.vidrift.net/embed/anilist/${anilistId}/${selectedEpisode}` : "") :
+    const vidriftSrc = type === "anime" && anilistId && selectedSeason === 1 ? `https://embed.vidrift.net/embed/anilist/${anilistId}/${selectedEpisode}` :
+      type === "anime" && animeLookup === "loading" ? "" :
       mediaType === "movie" ? `https://embed.vidrift.net/embed/movie/${id}` :
       `https://embed.vidrift.net/embed/tv/${id}/${selectedSeason}/${selectedEpisode}`;
     const vidstuckSrc = mediaType === "movie" ? `https://www.vidstuck.cc/embed/movie/${id}` :
-      type !== "anime" ? `https://www.vidstuck.cc/embed/tv/${id}/${selectedSeason}/${selectedEpisode}` : "";
+      `https://www.vidstuck.cc/embed/tv/${id}/${selectedSeason}/${selectedEpisode}`;
     const vidfastSrc = mediaType === "movie" ? `https://player.vidfast.vc/movie/${id}` :
-      type !== "anime" ? `https://player.vidfast.vc/tv/${id}/${selectedSeason}/${selectedEpisode}` : "";
+      `https://player.vidfast.vc/tv/${id}/${selectedSeason}/${selectedEpisode}`;
     const seasons = ((data.data && data.data.seasons) || []).filter(x => x.season_number > 0);
     const episodes = (seasonData.data && seasonData.data.episodes) || [];
+    const pvrSrc = mediaType === "movie"
+      ? `https://embed.reelsdownload.online/player/${id}?key=k_ae69117f072527aad2e2c6a3`
+      : `https://embed.reelsdownload.online/player/${id}/${selectedSeason}/${selectedEpisode}?key=k_ae69117f072527aad2e2c6a3`;
     const srcs = [
+      { name: "PVR Play", src: pvrSrc },
       { name: "Vidbolt", src: vidboltSrc },
       { name: "Cinezo", src: cinezoSrc },
       { name: "Vidrift", src: vidriftSrc },
@@ -9305,7 +9305,7 @@ body:has(.wpf) #jf-up{display:none!important}
         mediaType === "tv" && JS("div", { className: "wpf-ep", children: [
           J("button", { className: "wpf-nb", disabled: !hasPrev, "aria-label": "Previous episode", onClick: () => setSelectedEpisode(episodes[epIdx - 1].episode_number), children: "\u2039" }),
           J("select", { "aria-label": "Season", value: selectedSeason, onChange: e => { setSelectedSeason(Number(e.target.value)); setSelectedEpisode(1); }, children: seasons.map(x => J("option", { value: x.season_number, children: `S${x.season_number}` }, x.season_number)) }),
-          J("select", { "aria-label": "Episode", value: selectedEpisode, onChange: e => setSelectedEpisode(Number(e.target.value)), children: episodes.length ? episodes.map(x => J("option", { value: x.episode_number, children: `E${x.episode_number}${x.name ? ` \u00B7 ${x.name}` : ""}` }, x.episode_number)) : J("option", { value: selectedEpisode, children: `E${selectedEpisode}` }) }),
+          J("select", { "aria-label": "Episode", value: selectedEpisode, onChange: e => setSelectedEpisode(Number(e.target.value)), children: episodes.length ? episodes.map(x => J("option", { value: x.episode_number, children: `E${x.episode_number}` }, x.episode_number)) : J("option", { value: selectedEpisode, children: `E${selectedEpisode}` }) }),
           J("button", { className: "wpf-nb", disabled: !hasNext, "aria-label": "Next episode", onClick: () => setSelectedEpisode(episodes[epIdx + 1].episode_number), children: "\u203A" })
         ] }),
         srcs.length > 0 && JS("div", { className: "wp-sv wpf-sv", children: [
@@ -9315,7 +9315,6 @@ body:has(.wpf) #jf-up{display:none!important}
       ] }),
       data.status === "loading" && J("div", { className: "wp-note wpf-note", children: "Loading player\u2026" }),
       type === "anime" && animeLookup === "loading" && J("div", { className: "wp-note wpf-note", children: "Finding anime player\u2026" }),
-      type === "anime" && animeLookup === "missing" && J("div", { className: "wp-note wpf-note", children: "Could not match this anime on AniList." }),
       (gate || (!curSrc && (data.status === "loading" || animeLookup === "loading"))) && J("div", { className: "wp-player wp-hold" }),
       curSrc && !gate && J("div", { className: "wp-player", children: J("iframe", { key: curSrc, src: curSrc, title: `Watch ${title}`, allow: "autoplay; fullscreen; picture-in-picture", allowFullScreen: true, referrerPolicy: "origin" }) }),
       !curSrc && !gate && data.status !== "loading" && animeLookup !== "loading" && J("div", { className: "wp-player wp-empty", children: "Player unavailable" }),
